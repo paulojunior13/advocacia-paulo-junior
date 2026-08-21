@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MeuTreino | Controle de Musculação</title>
+<meta name="theme-color" content="#0f1115">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">💪</span>
+    <span class="brand-name">MeuTreino</span>
+  </div>
+  <button class="icon-btn" id="btn-backup" title="Backup / Restaurar dados">⚙️</button>
+</header>
+
+<nav class="tabbar" id="tabbar">
+  <button class="tab-btn active" data-tab="dashboard">Início</button>
+  <button class="tab-btn" data-tab="registrar">Registrar</button>
+  <button class="tab-btn" data-tab="exercicios">Exercícios</button>
+  <button class="tab-btn" data-tab="treinos">Fichas</button>
+  <button class="tab-btn" data-tab="progressao">Cargas</button>
+  <button class="tab-btn" data-tab="medidas">Medidas</button>
+</nav>
+
+<main id="app-content"></main>
+
+<div class="modal-overlay" id="backup-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Backup de Dados</h3>
+      <button class="icon-btn" id="backup-close">✕</button>
+    </div>
+    <p class="muted">Seus dados ficam salvos apenas neste navegador. Exporte um backup periodicamente para não perder seu histórico.</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="btn-export">⬇ Exportar backup (.json)</button>
+      <label class="btn btn-ghost" for="import-file">⬆ Importar backup</label>
+      <input type="file" id="import-file" accept="application/json" hidden>
+    </div>
+    <hr>
+    <div class="modal-actions">
+      <button class="btn btn-danger" id="btn-reset">🗑 Apagar todos os dados</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
